@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <title>TODO App</title>
+</head>
+
+<body>
+  <div class="container">
+    <h1 class="mt-5">My TODO App</h1>
+    <div class="mb-3">
+      <span class="me-3">Item count: <span id="item-count">0</span></span>
+      <span>Unchecked count: <span id="unchecked-count">0</span></span>
+    </div>
+  <button class="btn btn-primary mb-3" id="new-todo-btn">New TODO</button>
+    <ul id="todo-list" class="list-group">
+      <!-- Todo items will be added here dynamically -->
+    </ul>
+  </div>
+  <div id="loading" style="display: none;" class="alert alert-info">Loading...</div>
+  <div id="error" style="display: none;" class="alert alert-danger"></div>
+
+  <script>
+    // Create a global object to store our app functions
+    window.todoApp = {};
+  </script>
+
+  <script type="module">
+    // Import the functions you need from the SDKs you need
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-app.js";
+    import { getDatabase } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-database.js";
+
+    // Your web app's Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyBDRZexPApcdV45v7Cd8kI6WRVTZoeELTY",
+      authDomain: "todo-fd9d5.firebaseapp.com",
+      projectId: "todo-fd9d5",
+      databaseURL: "https://todo-fd9d5-default-rtdb.firebaseio.com",
+      storageBucket: "todo-fd9d5.firebasestorage.app",
+      messagingSenderId: "572899874217",
+      appId: "1:572899874217:web:125d466389b39a1293a0b8",
+      measurementId: "G-8QVRPR681L"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const database = getDatabase(app);
+
+    // Make Firebase instance available globally
+    window.firebaseApp = app;
+    window.firebaseDatabase = database;
+  </script>
+  <script type="module" src="script.js"></script>
+</body>
+
+</html>
